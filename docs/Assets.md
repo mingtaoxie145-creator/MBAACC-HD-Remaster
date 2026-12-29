@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [文件格式](Architecture.md) · [汉化出处与侵权处理](../NOTICE.md)
 
-本页面向已有素材的制作者。安装渲染器无需运行这些步骤。仓库只存放程序、参数和映射，素材由使用者在本地提供。请只处理有权使用的文件，保留第三方许可。
+本页面向已有素材的制作者。安装渲染器无需运行这些步骤。[Play 游玩包](Play.md) 已含可用的贴图库。需要修改单张图片时，从 [Releases](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/tag/v2.0.1) 下载 Images，解压后将其中的 `MBAACC_HD` 文件夹放到 `local` 下并重命名为 `png`，或用 `--png` 指向该文件夹。请只处理有权使用的文件，保留第三方许可。
 
 ## 准备环境
 
@@ -73,7 +73,18 @@ $py = '.\.venv\Scripts\python.exe'
 
 `--strict` 会拒绝缺少的必需输入。省略这个开关可构建子集。传入汉化 ZIP 时必须同时提供原始纹理树。程序用上游路由查找中文版本，对比原始贴图后合成文字区域。启用菜单背景时需将对应的原始 DDS 放在 `local/originals` 下。
 
-开发期间完整的本地输入包含 2,704 张 PNG 和两张菜单背景。按已验证的 v2.2 路由去重后生成 3,115 个纹理项。这个数量描述一次完整测试的输入规模，公开包不附带这些图。
+公开的 Images 包包含 2,704 张 PNG。Play 包按原版纹理标识去重后包含 2,591 项。完整的本地构建额外使用两张菜单背景和汉化 ZIP，按 v2.2 路由合成并去重后共 3,115 项。菜单背景与汉化覆盖层由使用者在本地提供，公开的两个图片包均不含这些额外输入。
+
+### 重建图片下载包
+
+[release.py](../tools/release.py) 只处理映射表中 `source=stock` 的图片，也可以用编译好的原版贴图库和渲染器生成 Play。下面的命令在仓库根目录运行。先准备完整的 `local/png` 和 `local/originals`，并按[首页](../README.md)构建渲染器。
+
+```powershell
+& $py tools/artwork.py --png local/png --originals local/originals --strict --jobs 4 --output local/stock/artwork.mbh
+& $py tools/release.py --png local/png --artwork local/stock/artwork.mbh --renderer dist/renderer --output dist/downloads
+```
+
+只生成一个包时，可单独传入 `--png` 或 `--artwork`。脚本按清单读取固定路径，忽略额外文件。编译包须恰好包含 2,591 项原版映射。请另选空的输出目录，已有同名 ZIP 会保留。程序写完会逐项回读校验并输出 SHA-256。重新编译的渲染器、不同原始透明度或不同构建环境可能改变压缩包校验值。发布前应另行审核每张图的内容和元数据。
 
 可选的 [dxcheck.c](../tools/dxcheck.c) 在 Windows 上用 Direct3D 9 和 D3DX9_36 测量已导出图像的纹理信息。构建默认渲染器无需它。安装对应的旧版 DirectX 运行库后，可在已创建 `build` 目录的情况下执行以下命令。
 

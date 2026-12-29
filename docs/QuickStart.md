@@ -10,7 +10,7 @@
 4. 用 Steam 启动游戏。进入对战后查看 `MBAACC_HD\display.log`。默认 3 倍画布应显示 `internal=1920x1440 multiplier=3 AA=2`。没有自制图片时显示 `rows=0` 属于正常情况。
 5. 显存吃紧时可将 `MBAACC_HD\settings.ini` 的 `RenderScale` 调为 `2`。临时关闭可设 `Enabled=0` 并重启。卸载时移走本包安装的两个项目，再恢复备份。
 
-**汉化文本出处**为 [Cloud2333 的 MBAACC-Story-All-In-One v2.2](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases/tag/v2.2)。汉化包需从上游另行取得。公开下载不含汉化原文、游戏素材、重绘包、片头或上游 DLL。如原作者或权利人认为涉及侵权，请[联系维护者](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/issues/new)，核实后会及时删除相关内容或链接。详见随附的 `NOTICE.md`。
+**汉化文本出处**为 [Cloud2333 的 MBAACC-Story-All-In-One v2.2](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases/tag/v2.2)。汉化包需从上游另行取得。此渲染器单独包不含汉化原文、游戏素材、重绘包、片头或上游 DLL。需要预装高清图片时，可直接使用 [Play 游玩包](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/download/v2.0.1/MBAACC-HD-Play-v2.0.1-win32.zip)。如原作者或权利人认为涉及侵权，请[联系维护者](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/issues/new)，核实后会及时删除相关内容或链接。详见随附的 `NOTICE.md`。
 
 ## Quick start
 

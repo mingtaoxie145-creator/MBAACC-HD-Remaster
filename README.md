@@ -1,29 +1,35 @@
 # MBAACC HD Remaster
 
-Windows Steam 版《MELTY BLOOD Actress Again Current Code》的非官方高清渲染补丁和本地打包工具。支持 **2560 × 1440 窗口、3 倍内部渲染、全画面抗锯齿**，以及可选的高清贴图和片头替换。
+Windows Steam 版《MELTY BLOOD Actress Again Current Code》的非官方高清渲染补丁和本地打包工具。支持 **2560 × 1440 窗口、3 倍内部渲染、全画面抗锯齿**，可加载 **2,704 张高清重绘图片**，也能使用本地制作的片头替换。
 
-[下载渲染器](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/latest) · [English](docs/English.md) · [制作本地素材包](docs/Assets.md) · [技术说明](docs/Architecture.md) · [MIT](LICENSE)
+[下载高清补丁与 PNG](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/latest) · [English](docs/English.md) · [制作本地素材包](docs/Assets.md) · [技术说明](docs/Architecture.md) · [MIT](LICENSE)
 
 > [!IMPORTANT]
 > **汉化文本来自 [Cloud2333 / MBAACC-Story-All-In-One](https://github.com/Cloud2333/MBAACC-Story-All-In-One)。** 适配 [v2.2 的 Steam 汉化包](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases/tag/v2.2)。[上游作者说明](https://github.com/Cloud2333/MBAACC-Story-All-In-One/blob/v2.2/README.zh-CN.md)中注明翻译由 AI 完成。请从上游单独下载，保留原有署名和许可文件。
 >
 > **如原作者或权利人认为涉及侵权，请通过 [Issues](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/issues/new) 联系维护者，核实后会及时删除相关内容或链接。** 详见[汉化文本出处与侵权处理声明](NOTICE.md)。
 
-## 选择安装方式
+## 下载与安装
 
-| 想要的效果 | 准备的文件 | 操作 |
+**直接游玩只需下载 [Play 高清游玩包](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/download/v2.0.1/MBAACC-HD-Play-v2.0.1-win32.zip)。** 已有本地完整汉化整合版的玩家可以继续使用原安装，无须覆盖。
+
+| 用途 | 下载 | 包内内容 |
 | --- | --- | --- |
-| 原版游戏开启高清渲染和抗锯齿 | Steam 游戏、[渲染器压缩包](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/latest) | 按下方说明安装渲染器 |
-| 高清渲染搭配简体中文 | 另备 [MBAACC_CN_Steam.zip](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases/tag/v2.2) | 分别安装两个补丁，或在本机构建安装器 |
-| 加载自己制作的高清图和片头 | 另备 `artwork.mbh` 或 `.mbv` 文件 | 放入游戏的 `MBAACC_HD` 文件夹，或用安装器打包 |
+| 直接游玩 | [Play · 1.19 GiB](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/download/v2.0.1/MBAACC-HD-Play-v2.0.1-win32.zip) | 32 位渲染器、配置和 2,591 项高清贴图库。[安装说明](docs/Play.md) |
+| 修改图片或制作补丁 | [Images · 1.40 GiB](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/download/v2.0.1/MBAACC-HD-Images-v2.0.1.zip) | 2,704 张高清 PNG，保留文件名、相对目录和逐图校验值。[图片说明](docs/Images.md) |
+| 只开启画面平滑 | [Renderer · 42 KiB](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/download/v2.0.1/MBAACC-HD-Remaster-v2.0.1-win32.zip) | 单独的渲染器和配置，使用游戏自带贴图。[使用说明](docs/QuickStart.md) |
 
-公开下载包只提供渲染器、配置和文档。**不含游戏、汉化文本、汉化 DLL、个人重绘图或视频。** 没有额外素材时，渲染器直接使用游戏原图，仍能改善角色轮廓、场景和界面的显示。低分辨率原图中缺少的细节需要由新素材补充。
+[全部下载](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/tag/v2.0.1) · [三个压缩包的 SHA-256](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases/download/v2.0.1/SHA256SUMS-All.txt)
+
+Play 和 Images 来自同一批图片。多张图可以共用同一个纹理标识，所以两种包的计数不同。渲染器读取 `artwork.mbh`，散装 PNG 供编辑和重新打包。图片包涵盖人物立绘、头像、人物结局 CG、界面、字形等，动作帧和场景沿用游戏资源，由渲染器平滑处理。
+
+请自备 Steam 正版游戏。**所有公开包均不含汉化包、游戏程序、游戏资源档或音视频。** 中文版请另装上游汉化。部分中文贴图使用上游提供的分辨率，如要合成高清中文图层，请参阅[本地打包指南](docs/Assets.md)。**图片不在 MIT 授权范围内。**
 
 ## 快速安装
 
 1. 退出游戏，在 Steam 里右键游戏，选择「管理 → 浏览本地文件」。
 2. 如游戏目录已有 `d3d9.dll` 或 `MBAACC_HD`，先备份到游戏目录以外。使用过本项目安装器的玩家请通过原安装器管理补丁，避免混装。
-3. 解压渲染器，将 `d3d9.dll` 和 `MBAACC_HD` 文件夹一起放到 `MBAA.exe` 旁边。只放在游戏目录，切勿复制到 Windows 系统目录。
+3. 解压 Play 或 Renderer，将 `d3d9.dll` 和 `MBAACC_HD` 文件夹一起放到 `MBAA.exe` 旁边。只放在游戏目录，切勿复制到 Windows 系统目录。
 4. 想使用简体中文时，按[上游说明](https://github.com/Cloud2333/MBAACC-Story-All-In-One/blob/v2.2/README.zh-CN.md)另行安装汉化包。已有汉化时请先备份 `MBAACC_CN\Saves`。进入选项，切换语言到简体中文。
 5. 在显示设置中选择 2560 × 1440 和窗口模式。使用上游无边框功能时，选择相应的无边框选项。退出并重启游戏。
 
@@ -42,7 +48,7 @@ AspectRatio=0
 
 ### 检查效果与还原
 
-- 启动游戏并进入对战后，查看 `MBAACC_HD\display.log`。正常情况下可看到 `internal=1920x1440 multiplier=3 AA=2` 和 `canvas linked 4 targets`。未安装自制贴图时，`rows=0` 属于正常情况。
+- 启动游戏并进入对战后，查看 `MBAACC_HD\display.log`。正常情况下可看到 `internal=1920x1440 multiplier=3 AA=2` 和 `canvas linked 4 targets`。Play 包还应显示 `rows=2591`，单独安装 Renderer 时 `rows=0` 属于正常情况。
 - 性能不足时，在 `MBAACC_HD\settings.ini` 中将 `RenderScale` 改成 `2`，或将 `AntiAlias` 改成 `1`。更多选项见[参数表](docs/Architecture.md)。
 - 暂停高清功能可设 `Enabled=0` 并重启。手动卸载时移走本项目的 DLL 和配置目录，再恢复自己的备份。安装器用户请点「还原原版」，保留 `_MBAACC_Backup` 直至确认还原结果。
 
@@ -68,7 +74,10 @@ $py = '.\.venv\Scripts\python.exe'
 # 高清渲染与汉化
 .\build.ps1 -Python $py -Translation .\local\MBAACC_CN_Steam.zip
 
-# 同时加入本地图片或视频
+# 如果已将 Play 压缩包解压到 local\play，可直接加入游玩版贴图库
+.\build.ps1 -Python $py -Translation .\local\MBAACC_CN_Steam.zip -Assets .\local\play\MBAACC_HD
+
+# 同时加入自制的本地图片或视频
 .\build.ps1 -Python $py -Translation .\local\MBAACC_CN_Steam.zip -Assets .\local\assets
 ```
 
@@ -90,5 +99,7 @@ $py = '.\.venv\Scripts\python.exe'
 ## 授权与反馈
 
 本项目自有代码和文档采用 [MIT](LICENSE) 许可证。修改、使用和再发布时请保留版权与许可声明。第三方游戏、汉化、素材和字体各自保留原有权利。请支持正版，并阅读 [NOTICE.md](NOTICE.md)。
+
+图片包单独发布在 [Releases](https://github.com/mingtaoxie145-creator/MBAACC-HD-Remaster/releases)。图片基于原作设计，经过 AI 辅助绘制与脚本处理。游戏角色、图案、标志和其他原作要素的权利归各自权利人所有。
 
 报告问题时请提供 Windows 版本、显卡、显示模式和已去除个人信息的日志片段。请勿在 Issue 或 Pull Request 中附带游戏文件、存档、汉化文本或私人素材。
