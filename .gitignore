@@ -1,0 +1,35 @@
+# Allow only project source and explicitly named metadata.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/*.md
+!/docs/*.md
+!/build.ps1
+!/test.ps1
+!/requirements.txt
+!/config/settings.ini
+!/data/steam.json
+!/data/textures.csv
+!/installer/*.cs
+!/installer/Patch.manifest
+!/renderer/*.c
+!/renderer/*.h
+!/renderer/*.hlsl
+!/renderer/*.def
+!/tools/*.py
+!/tools/*.c
+!/tools/art/*.py
+!/tests/*.py
+!/tests/*.cs
+!/tests/*.c
+
+# Build outputs, local assets and virtual environments stay private.
+/local/
+/dist/
+/build/
+/private/
+.venv/
+__pycache__/
+.zig-cache/

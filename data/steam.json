@@ -1,0 +1,55 @@
+{
+  "upstream": "https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases/tag/v2.2",
+  "archive": "MBAACC_CN_Steam.zip",
+  "sha256": "face32639f5f998e2313af3fc84472e46e591de2973f578af1ccd6f18b50a4af",
+  "entries": 9841,
+  "rev": "25141bd8dc124e43348a",
+  "manifest_sha256": "e600038f941ed985850f0269e72ba491b1819daa2fcb749d7e5bb24116e1b2af",
+  "dinput8_sha256": "42049a9b3d6cd4d3ebddb515cc4443a01bb03582fbec7a74f58f5083701049e2",
+  "stock": {
+    "0000.p": {
+      "size": 495186170,
+      "sha256": "bc21a9c96ba23a37798f8a542183899dc400cd49cd9088c15bece65ed6cb5ade"
+    },
+    "0001.p": {
+      "size": 97224340,
+      "sha256": "40076ce24ae9dacb4543f61419c54cdb77432d9da2b596c7e91fa6c40c4948fd"
+    },
+    "0002.p": {
+      "size": 943801016,
+      "sha256": "ed53798ffa17485f952d274286e05238bc749bbf82d51ec9a2614c49d5d0d113"
+    },
+    "0003.p": {
+      "size": 150481705,
+      "sha256": "848fc09e2a5839f2a37256e025ade49161c564b59b0f5e013d6e841623fcb31e"
+    },
+    "0004.p": {
+      "size": 5124271,
+      "sha256": "39b3df9df78689b638642f10e9981a12624079869fc89a463a6549ae41b972ce"
+    },
+    "0005.p": {
+      "size": 341850274,
+      "sha256": "54fa007cdffff36503bbf593e243197095f36e78e608d646b7f03a8b679c1868"
+    },
+    "0006.p": {
+      "size": 41332,
+      "sha256": "92f5cb97c629055348c4a0d99812581e7d47ff7b76e08761ab7a8e621d78dee0"
+    },
+    "0007.p": {
+      "size": 64583467,
+      "sha256": "f37f47a23deaf29146397b4c27002c2fded5b1a57786d475f41aa3f13cd09d5c"
+    },
+    "0008.p": {
+      "size": 129996439,
+      "sha256": "a311012b47e22ab9e13bdd44ca3fb830a7a3b4f8659855f2e68337732fed2a2b"
+    },
+    "MBAA.exe": {
+      "size": 1912832,
+      "sha256": "11270cf2da851054aa6c1bff309d50b042429abd936dca5df833bcd1de5e6c46"
+    },
+    "steam_api.dll": {
+      "size": 186560,
+      "sha256": "0bdba265a140a963464b4fad889d7a8dede05aba8c914ab2e83026255b6a2f41"
+    }
+  }
+}
